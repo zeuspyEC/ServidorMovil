@@ -8,6 +8,11 @@ catálogo con fotos y cambios en tiempo real) y está pensado para sumar más pr
 
 ![Conectar la PC al teléfono en un paso](media/conector.gif)
 
+```text
+App y equipo ──https──► dirección fija del negocio (Cloudflare) ──túnel de salida──► servidor (teléfono hoy, otro mañana)
+Tus equipos ──Tailscale (WireGuard)──► panel y SSH (nunca en internet)
+```
+
 ## Qué tiene
 
 | | |
@@ -109,3 +114,16 @@ El código vive hoy junto a su primer proyecto, en
 (`admin.py`, `admin_web/`, `android/`, `conectar-telefono.ps1`), porque el teléfono se actualiza desde ese repositorio.
 Siguiente paso de la hoja de ruta: separar la plataforma (panel, comando, conector) en este repositorio para que cada
 proyecto alojado tenga su puerto, vigilante, acciones y respaldo propios.
+
+## Migrar a otro servidor (sin tocar ningún teléfono)
+
+1. En el servidor actual: `autopublicador exportar` (paquete con datos, fotos, clave, ajustes, usuarios y la dirección
+   del negocio; cópialo por `scp`).
+2. En el nuevo: instalar y `autopublicador importar PAQUETE --con-ajustes`. Al encender se registra en la dirección fija y
+   **la app y todo el equipo lo siguen solos**.
+3. En el anterior: `autopublicador apagar-todo` (se da de baja).
+
+## Uso diario
+
+Nada que hacer: arranca solo, se vigila y se resucita. `autopublicador estado` muestra cómo está y `autopublicador
+revisar` revisa todo y repara lo que falte. El PC no hace falta: solo se usa para editar y publicar.

@@ -34,6 +34,11 @@
 | SSH de rescate por el Wi-Fi | ✅ | `ssh autopublicador-casa` entra (llave) aunque Tailscale del teléfono esté caído |
 | Respaldos privados | ✅ | 11 respaldos movidos de /sdcard a `~/autopublicador/respaldos` (700); clave.txt en 600; registros sin la clave |
 
+| **Dirección fija del negocio** (puerta) | ✅ | Producción: `/_puerta/estado` conectado sin revelar el túnel; `/salud` llega del teléfono; catálogo 401 sin clave / 200 con clave; **túnel directo con la clave → 403**; panel por la puerta → 404; WebSocket `wss` conectado |
+| Enlace del equipo en GitHub Pages | ✅ | Chrome 390 px: la clave se borra de la barra, conecta a la dirección fija, «Servidor del negocio · tiempo real», sin detalles internos |
+| `revisar` (al final de `iniciar`) | ✅ | En el teléfono: servidor, panel, SSH, puerta, resucitador y respaldo OK; detectó Tailscale inactivo para Termux, Termux:Boot sin correr y teléfono sin cargar |
+| Clave de la app rotada | ✅ | `clave-nueva`: huella distinta, permiso 600, la puerta se re-registró sola |
+
 ## Probado solo en simulación
 
 - Sección «Llaves SSH» del panel (agregar, rechazar, quitar) en Chrome a tamaño celular.
