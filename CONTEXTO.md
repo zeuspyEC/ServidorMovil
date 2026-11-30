@@ -69,7 +69,7 @@ Carpetas en el teléfono:
 ~/autopublicador/codigo        clon git del repo        ~/autopublicador/app           app compilada (app.zip del sitio)
 ~/autopublicador/datos         catálogo, fotos, clave   ~/autopublicador/ajustes.conf  configuración (PUERTO, HORA_RESPALDO, SSH, PUBLICO, ESCRITORIO…)
 ~/autopublicador/admin         usuarios (scrypt), auditoria.jsonl, tareas, historial de configuración
-~/autopublicador/*.log         registros                /sdcard/AutoPublicador/respaldos  últimos 14 respaldos
+~/autopublicador/*.log         registros                ~/autopublicador/respaldos  últimos 14 (privada; antes /sdcard)
 ~/.ssh/authorized_keys         llaves SSH (las gestiona el panel)
 ```
 
@@ -112,6 +112,13 @@ Kali VNC    ssh autopublicador-escritorio  → visor VNC en localhost:5901
 - **Sin comandos libres en el panel**: lista cerrada de acciones del comando `autopublicador`, una a la vez, con
   tiempo máximo. La consola completa es SSH con llave por Tailscale.
 - SSH: solo llave (sin contraseña), puerto 8022. Las llaves se autorizan o quitan desde el panel (auditado).
+- **App y panel solo por Tailscale** (`APP_SOLO_TAILSCALE=1`, `ADMIN_SOLO_TAILSCALE=1`): por el Wi-Fi responden 403.
+  SSH queda también en el Wi-Fi (cifrado, solo llave) como puerta de rescate: `ssh autopublicador-casa` (con túnel al panel).
+- Clave de la app: 600, fuera de registros, en la dirección solo para /ws, freno 10 fallos/10 min (429, por IP real
+  también detrás del túnel). Fotos con nosniff + sandbox. Respaldos privados; importar sin enlaces ni ajustes peligrosos.
+- La seguridad viene de criptografía probada (WireGuard, TLS, scrypt, llaves ed25519), no de código propio de bajo
+  nivel: escribir cifrado «a mano» (p. ej., en ensamblador) lo haría más débil, no más fuerte.
+- **El PC solo edita y publica.** Nada de producción corre en el PC: si se apaga, todo sigue en el teléfono.
 - Persistencia solo por mecanismos legítimos (Termux:Boot, wake-lock). Nada de root ni de saltarse Android.
 - La contraseña del panel, la clave de la app y las llaves privadas **nunca** van a archivos de esta carpeta ni al repo.
 
@@ -144,6 +151,7 @@ Kali VNC    ssh autopublicador-escritorio  → visor VNC en localhost:5901
 | El vigilante del panel leía `SSH` una sola vez al arrancar: si SSH se activaba después, nunca lo volvía a encender. | Leer `SSH=1` de `ajustes.conf` en cada vuelta (commit `28a7fa5`). |
 | `actualizar` no reinicia los vigilantes: siguen con el código viejo en memoria (días). | Tras cambiar código de un vigilante: `autopublicador admin-detener` + `admin-iniciar` (o reiniciar el teléfono). |
 | Termux solo ve sus propios procesos; la carga del sistema incluye todo Android. | No atribuir la carga a AutoPublicador sin mirar `procesos()`. |
+| Tras reiniciar el teléfono, Tailscale no volvió a conectarse (offline) y Termux:Boot no corrió (no hubo `arranque.log`). | «VPN siempre activa» para Tailscale, batería sin restricciones para Tailscale y abrir Termux:Boot una vez. El resucitador (JobScheduler) cubre a Termux:Boot. |
 | Android 12+ mata procesos «fantasma» (vigilantes). | No aplica al S7 (Android 8); documentado para otros teléfonos. |
 | En Windows el panel no ve `/proc` ni rutas de msys. | Es un artefacto de la simulación, no un fallo. |
 | Hook «Fact-Forcing Gate» del plugin ECC en esta PC. | Declarar la petición y el propósito antes del primer comando/edición de cada archivo; bloquea `rm -rf` (usar `mktemp -d`). |
@@ -157,7 +165,7 @@ Para que cada proyecto nuevo sea un módulo y no rompa lo que ya funciona:
 2. Su propio vigilante, arrancado desde el mismo `autopublicador iniciar` o desde otro script en `~/.termux/boot/`.
 3. Si necesita administración, se agrega como **acción cerrada** en el panel (nunca comandos libres) y su estado en «Procesos».
 4. Acceso solo por Tailscale; si algo debe ser público, solo la parte de usuario final y por túnel, nunca lo administrativo.
-5. Respaldo incluido en el respaldo diario o en uno propio en `/sdcard/<Proyecto>/respaldos`.
+5. Respaldo incluido en el respaldo diario o en uno propio en `~/<proyecto>/respaldos` (carpeta privada de Termux, nunca /sdcard).
 6. Documentarlo aquí en `proyectos/<nombre>/LEEME.md` y en ESTADO.md.
 
 Antes de agregar algo pesado, recordar los límites del S7: ~3–4 GB de RAM, CPU de 2016, batería que envejece cargando 24/7.
@@ -172,3 +180,4 @@ Antes de agregar algo pesado, recordar los límites del S7: ~3–4 GB de RAM, CP
 | 2026-11-29 | Se crea esta carpeta `ServidorMovil` como contexto propio del módulo y se verifica el estado real (ver ESTADO.md). |
 | 2026-11-29 | Verificación completa por SSH en el teléfono real: SSH, vigilantes (servidor ~10 s, panel ~6 s, SSH ~45 s), tiempo encendido, carga, procesos, respaldo diario y manual, integridad, actualizar por SSH. Corregidos: carga vacía (`sys.platform == "android"`) y SSH que no volvía solo. Falta: reinicio real del teléfono. |
 | 2026-11-29 | Placas consultadas siempre al historial, enlace del equipo (`#clave=`) que conecta el catálogo al servidor del teléfono, resucitador cada 15 min con JobScheduler (commit `6df7925`). Carpeta publicada como repo público zeuspyEC/ServidorMovil (datos privados en LOCAL.md, fuera del repo) con README y GIF del conector. |
+| 2026-11-29 | v0.20.4 — Endurecimiento tras la revisión de seguridad (agente security-reviewer): app y panel solo por Tailscale, freno a la clave, clave fuera de registros y URLs, respaldos privados (11 movidos desde /sdcard), importar seguro, salud discreta por el túnel, fotos con nosniff, SSH por nombre MagicDNS y `autopublicador-casa` como rescate. Verificado en el teléfono: Wi-Fi → 403, loopback OK, SSH casa OK. Hallazgo: Tailscale del teléfono no volvió tras reiniciar. |

@@ -29,6 +29,11 @@
 
 | **Conector de la PC** (`conectar-telefono.bat`) | ✅ | Ejecutado por el usuario con la contraseña correcta: sesión, llave autorizada, SSH activado, `~/.ssh/config` y prueba `autopublicador estado` por SSH, todo OK |
 
+| **Solo Tailscale** (app y panel) | ✅ | Desde la PC por el Wi-Fi: app 403 «solo atiende por Tailscale», panel 403; dentro del teléfono ambos OK |
+| Resucitador programado | ✅ | `termux-job-scheduler --pending`: job 8790 cada 900000 ms, persistente |
+| SSH de rescate por el Wi-Fi | ✅ | `ssh autopublicador-casa` entra (llave) aunque Tailscale del teléfono esté caído |
+| Respaldos privados | ✅ | 11 respaldos movidos de /sdcard a `~/autopublicador/respaldos` (700); clave.txt en 600; registros sin la clave |
+
 ## Probado solo en simulación
 
 - Sección «Llaves SSH» del panel (agregar, rechazar, quitar) en Chrome a tamaño celular.
@@ -46,6 +51,7 @@ Para saberlo la próxima vez: `arranque.log` ahora anota cada arranque de Termux
 
 | # | Qué | Cómo |
 |---|---|---|
+| 0 | **Tailscale del teléfono offline** (desde ~20:50 del 2026-11-29) | Abrir Tailscale en el teléfono y conectar; Ajustes → Conexiones → Más ajustes → VPN → Tailscale → «VPN siempre activa»; batería sin restricciones para Tailscale. Sin esto no hay acceso fuera de casa. |
 | 1 | **Reinicio real del teléfono** (Termux:Boot enciende todo solo) + **resucitador** | `autopublicador actualizar`, luego reiniciar, esperar 2 min sin abrir Termux, y desde la PC: `ssh autopublicador "autopublicador estado"`. Para el resucitador: Ajustes → Aplicaciones → Termux → Forzar detención y esperar ≤15 min. |
 | 2 | Contraseña del panel | Si no se recuerda: en Termux `autopublicador admin-clave` (muestra una nueva una sola vez). |
 | 3 | Escritorio de Kali por túnel | `ESCRITORIO=1` + `ssh autopublicador-escritorio` + visor VNC en `localhost:5901`. |

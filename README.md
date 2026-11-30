@@ -91,7 +91,10 @@ Lo único que lo detiene: teléfono apagado o sin batería, sin internet (sigue 
   bloqueo tras intentos fallidos y auditoría de cada acción.
 - Sin comandos libres en el panel: lista cerrada de acciones, una a la vez y con tiempo máximo.
 - SSH solo con llave; contraseñas desactivadas.
-- Solo red local y Tailscale; se rechaza todo lo que llega con cabeceras de proxy o túnel.
+- **App y panel solo por Tailscale** (cifrado WireGuard): por el Wi-Fi de casa responden 403. SSH (cifrado, solo llave)
+  queda como puerta de rescate en casa.
+- Clave de la app con freno a intentos (429), fuera de registros y direcciones; respaldos en carpeta privada.
+- Desde internet sin Tailscale, solo la app y por https de Cloudflare (la IP de casa queda oculta). El panel nunca.
 
 ## Estado y documentación
 
