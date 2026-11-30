@@ -24,7 +24,7 @@ nunca publicando servicios administrativos en internet.
 | Qué | Dónde |
 |---|---|
 | Código del servidor y del panel (fuente de verdad) | `Documentos\AutoPublicador\servidor-local\` → repo público `github.com/zeuspyEC/AutoPublicador`, rama `main` |
-| Esta carpeta (contexto, estado, proyectos nuevos) | `Documentos\ServidorMovil\` (no es repositorio git) |
+| Esta carpeta (contexto, estado, proyectos nuevos) | `Documentos\ServidorMovil\` → repo público `github.com/zeuspyEC/ServidorMovil` (los datos privados van en `LOCAL.md`, que no se sube) |
 | Guía de uso del teléfono para el usuario | `servidor-local\android\LEEME.md` |
 | Guía del servidor en PC | `servidor-local\LEEME.md` |
 
