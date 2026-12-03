@@ -24,13 +24,14 @@ SRI, la ATM y la AMT, catálogo compartido con fotos y cambios en tiempo real) y
 | **Conector de la PC** | Un doble clic: busca el teléfono, actualiza si hace falta, crea la llave, activa SSH y deja listo `ssh autopublicador`. |
 | **Respaldos en tres capas** | Copia completa diaria verificada (SQLite en caliente), **puntos de restauración** incrementales a las 3, 13 y 20 h (deduplicados por SHA-256; restaurar todo o **un solo vehículo**), y **copia visible** en la memoria del teléfono (sobrevive a desinstalar Termux, sin claves). Ensayo de restauración automático cada semana. |
 | **Se actualiza solo** | Cada 10 minutos compara con la versión publicada en GitHub; si hay una nueva, guarda un respaldo, la instala, **comprueba que lea el catálogo y hable el mismo contrato** que la app, y si algo falla vuelve sola a la anterior. |
+| **Datos y auditoría** | Bitácora permanente de todo lo que pasa (ingresos, precios, estados, fotos, consultas, uso de las apps) con hora de Ecuador; 33 indicadores (inventario, días hasta la venta, rebajas, marcas, calidad de las fichas) y descarga en Excel con diccionario de datos, CSV o JSON. |
 | **Escritorio Kali** | VNC por túnel SSH (opcional). |
 
 ## Cómo se comprueba (nada se da por bueno en simulación)
 
 | Prueba | Dónde corre | Qué cubre |
 |---|---|---|
-| `prueba_real.sh` (33) | **En el teléfono**, con datos de prueba en una carpeta temporal y otros puertos | Servidor de verdad, clave y freno, fotos verificadas, cola que llega tarde, papelera, tiempo real por WebSocket, historial del equipo, respaldos, restaurar e importar |
+| `prueba_real.sh` (35) | **En el teléfono**, con datos de prueba en una carpeta temporal y otros puertos | Servidor de verdad, clave y freno, fotos verificadas, cola que llega tarde, papelera, tiempo real por WebSocket, historial del equipo, **bitácora de auditoría e indicadores, libro de Excel**, respaldos, restaurar e importar |
 | `pruebas_comando.sh` (10) | **En el teléfono** | El comando `autopublicador`: restaurar e importar sin tocar producción, copias cortadas que no reemplazan nada |
 | Servidor, panel, respaldos y SRI (95) | PC y GitHub, antes de publicar | Incluye **paridad** con la app y la puerta: las reglas escritas en TypeScript y en Python dan lo mismo con los mismos casos |
 | Contrato único | PC y GitHub | `contrato.json` (rutas, cabeceras, límites, versión): si la app, el servidor o la puerta se desfasan, no se publica |

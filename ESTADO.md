@@ -3,13 +3,15 @@
 > Actualiza este archivo cada vez que se pruebe algo. Regla: **físico** = comprobado en el Galaxy S7 Edge real;
 > **simulación** = comprobado solo en la PC imitando Termux; **pendiente** = nadie lo ha comprobado todavía.
 
-Última verificación: **2026-12-02 22:40** (desde la PC, por Tailscale y por SSH). Código en el teléfono: `96b4b6d`
-(app 0.24.1 · servidor y panel 1.4.0 · contrato 3), puesto **solo** por la actualización automática y por `actualizar`.
+Última verificación: **2026-12-03** (en el teléfono y desde la PC por SSH). Código en el teléfono: `5556abe`
+(app 0.25.0 · servidor 1.5.0 · contrato 4), puesto por `actualizar`.
 
 ## Comprobado en el teléfono físico
 
 | Comprobación | Resultado | Evidencia |
 |---|---|---|
+| Arranque solo tras un reinicio real | ✅ | 2026-12-03: `autopublicador estado` mostraba todo encendido sin abrir nada; `revisar`: «Termux:Boot arrancó todo en el último encendido» |
+| Bitácora de auditoría e indicadores (v0.25.0) | ✅ | `prueba_real.sh` 35/35: el uso de las apps, los ingresos y las consultas llegan a los indicadores y el libro de Excel sale con sus 10 hojas; en producción la bitácora se reconstruyó con 406 hechos |
 | Teléfono visible en Tailscale | ✅ | `ssh autopublicador` entra por el nombre de Tailscale (MagicDNS) |
 | Panel por Tailscale y en el Wi-Fi | ✅ | `:8799/api/ping` → `ok`; `/api/ssh-llaves` y `/api/procesos` → 401 sin sesión |
 | App (servidor 8790) | ✅ | `/salud` → `ok`, SRI/ATM/AMT/catálogo/fotos/tiempo real, consultas con clave; app compilada = último commit |
@@ -58,8 +60,8 @@
 
 | # | Qué | Cómo |
 |---|---|---|
-| 1 | **Termux:Boot no arrancó en el último encendido** | Abrir la app Termux:Boot una vez y darle batería «sin restricciones». El resucitador lo cubre en ≤15 min, pero así arranca al instante. |
-| 2 | **Reinicio real del teléfono** | Reiniciar, esperar 2 min sin abrir Termux y, desde la PC: `ssh autopublicador "autopublicador revisar"`. |
+| 1 | ~~Termux:Boot no arrancó en el último encendido~~ | ✅ Hecho (2026-12-03): batería sin restricciones y app abierta. |
+| 2 | ~~Reinicio real del teléfono~~ | ✅ Hecho (2026-12-03): tras reiniciar, `revisar` dijo «Termux:Boot arrancó todo en el último encendido»; prueba real y del comando bien. |
 | 3 | Pasar los datos de cada teléfono (navegador y app instalada) | En el catálogo: «Pasar de este teléfono al servidor» (versión nueva: no duplica ni pisa). Después, «Revisar duplicados y fotos repetidas». |
 | 4 | Probar restaurar un vehículo desde el panel | Panel → Respaldos y recuperación → «Un vehículo…» (antes guarda un punto: se puede deshacer). |
 | 5 | ~~Subdominio neutro de la dirección fija~~ | ✅ Hecho: `autopublicador-placas.tuprimercarro.workers.dev` (la app migra sola los teléfonos que tenían el nombre anterior). |

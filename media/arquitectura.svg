@@ -58,7 +58,7 @@
   <text class="sb" x="640" y="232">• copia visible en la memoria</text>
   <text class="sb" x="640" y="252">• ensayo de restauración semanal</text>
   <text class="sb" x="640" y="272">• se actualiza solo y revierte si falla</text>
-  <text class="sb" x="640" y="292">• prueba real en Android: 33 + 10</text>
+  <text class="sb" x="640" y="292">• prueba real en Android: 35 + 10</text>
 
   <rect class="caja" x="24" y="372" width="200" height="104" rx="12"/>
   <text class="t" x="40" y="400">Tu PC u otro equipo</text>
