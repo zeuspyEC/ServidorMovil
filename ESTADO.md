@@ -3,8 +3,8 @@
 > Actualiza este archivo cada vez que se pruebe algo. Regla: **físico** = comprobado en el Galaxy S7 Edge real;
 > **simulación** = comprobado solo en la PC imitando Termux; **pendiente** = nadie lo ha comprobado todavía.
 
-Última verificación: **2026-11-30 01:40** (desde la PC, por Tailscale y por SSH). Código en el teléfono: `b01cfe1`
-(app 0.22.0 · servidor y panel 1.2.0).
+Última verificación: **2026-12-02 22:40** (desde la PC, por Tailscale y por SSH). Código en el teléfono: `96b4b6d`
+(app 0.24.1 · servidor y panel 1.4.0 · contrato 3), puesto **solo** por la actualización automática y por `actualizar`.
 
 ## Comprobado en el teléfono físico
 
@@ -37,11 +37,21 @@
 | **Puntos de restauración** | ✅ 2026-11-30 | `autopublicador punto`: 18 vehículos, 125 fotos, 54,8 MB. Al minuto, el vigilante creó solo el punto **programado** (turno de las 20 h que faltaba) con **0 B nuevos**. Verificado: 129 archivos íntegros. 2 puntos = 54,8 MB (110 MB sin deduplicar) |
 | `actualizar` reinicia el vigilante de la app con el código nuevo | ✅ 2026-11-30 | El punto programado salió del vigilante recién actualizado (función nueva) |
 | App publicada con los datos reales | ✅ 2026-11-30 | Chrome 390 px: 18 vehículos, sin errores de página, revisión del catálogo visible |
+| **Se actualiza solo** a la versión publicada | ✅ 2026-11-30 / 12-02 | `registro.log`: «Hay una versión publicada nueva… se actualiza sola»; comprueba catálogo y contrato antes de quedarse con ella |
+| **Prueba real en Android** (`prueba_real.sh`) | ✅ 2026-12-02 | **33/33** con datos de prueba en carpeta temporal y otros puertos (no toca producción), tras cada versión |
+| **Comando en Android** (`pruebas_comando.sh`) | ✅ 2026-12-02 | **10/10**: restaurar e importar, copias cortadas que no reemplazan nada |
+| **Restaurar e importar de verdad** (con datos de prueba) | ✅ 2026-12-02 | Dentro de `prueba_real.sh` y `pruebas_comando.sh`, en el teléfono: vuelve el vehículo y la clave sigue igual |
+| **Puerta con marca derivada** (HMAC) | ✅ 2026-12-02 | El servidor aceptó la marca nueva antes de publicar el Worker; catálogo 200 con clave / 401 sin clave por la puerta |
+| **«Conectada» comprobada de verdad** | ✅ 2026-12-02 | `/_puerta/estado` → `registrado: true, conectado: true` solo si `/salud` responde por el túnel |
+| **Historial de placas del equipo** | ✅ 2026-12-02 | Una fila por placa, suma las veces y no pierde el vehículo (dentro de la prueba real) |
+| **Copia visible** en la memoria del teléfono | ✅ 2026-12-02 | Almacenamiento interno → AutoPublicador, al día a las 20:00 (fotos por vehículo, copias sin claves, lista) |
+| **Ensayo de restauración** semanal | ✅ 2026-11-30 | `revisar`: «Último ensayo de restauración: correcto», se repite solo cada semana |
+| `revisar` completo | ✅ 2026-12-02 | Servidor, panel, SSH, puerta, Tailscale, resucitador, respaldo, punto, ensayo y copia visible OK (ver `media/revisar.gif`) |
 
 ## Probado solo en simulación
 
 - Panel «Respaldos y recuperación» (crear punto, métricas, verificar, «Un vehículo…») con el `admin.py` real en Chrome a 390 px.
-- Restaurar un vehículo desde un punto (vehículo borrado vuelve idéntico byte a byte) y restaurar todo (`restaurar ID`): pruebas automáticas; **no** se ha ejecutado en el teléfono.
+- Restaurar sobre los datos **reales** de producción: no se hace a propósito (regla: nunca probar una restauración destructiva en producción). En el teléfono se prueba con datos de prueba (arriba).
 - Sección «Llaves SSH» del panel (agregar, rechazar, quitar).
 
 ## Pendiente (necesita al usuario o el teléfono en la mano)
@@ -52,19 +62,21 @@
 | 2 | **Reinicio real del teléfono** | Reiniciar, esperar 2 min sin abrir Termux y, desde la PC: `ssh autopublicador "autopublicador revisar"`. |
 | 3 | Pasar los datos de cada teléfono (navegador y app instalada) | En el catálogo: «Pasar de este teléfono al servidor» (versión nueva: no duplica ni pisa). Después, «Revisar duplicados y fotos repetidas». |
 | 4 | Probar restaurar un vehículo desde el panel | Panel → Respaldos y recuperación → «Un vehículo…» (antes guarda un punto: se puede deshacer). |
-| 5 | Subdominio neutro de la dirección fija | En Cloudflare: Workers & Pages → Subdominio → Cambiar. Luego actualizar la dirección en la app y en `puerta.conf`. |
+| 5 | ~~Subdominio neutro de la dirección fija~~ | ✅ Hecho: `autopublicador-placas.tuprimercarro.workers.dev` (la app migra sola los teléfonos que tenían el nombre anterior). |
 | 6 | Escritorio de Kali por túnel | `ESCRITORIO=1` + `ssh autopublicador-escritorio` + visor VNC en `localhost:5901`. |
+| 7 | **El teléfono no está cargando** (2026-12-02) | Dejarlo conectado al cargador: `revisar` lo avisa. Sin cargador se apaga cuando se acabe la batería. |
 
 ## Observaciones
 
 - La base tiene **18 vehículos y 125 fotos (52 MB)** al 2026-11-30; 10 GB libres en el teléfono.
+- 2026-12-02: la AMT respondió 403 a la **PC de desarrollo** tras muchas consultas de prueba; desde el teléfono responde normal. No se intenta esquivar: las pruebas de punta a punta que dependen de la AMT se repiten cuando vuelva a atender a la PC.
 - La **carga** (~6,6) es de todo Android, no de AutoPublicador: Termux solo ve sus procesos y esos usan <10 % de CPU.
 - Recomendado: «VPN siempre activa» para Tailscale, sin «Exit node», cargador siempre conectado.
 
 ## Lo siguiente en el desarrollo
 
 1. Cerrar los pendientes 1 y 2 (arranque tras reinicio) para dar el sistema base por completo.
-2. Copia de respaldo **fuera** del teléfono (tarjeta SD o segundo equipo por Tailscale), cifrada.
+2. Copia de respaldo **fuera** del teléfono: por decisión del dueño (2026-12-02), por ahora todo queda en el teléfono (copia visible + puntos + copia diaria).
 3. Definir el primer proyecto nuevo y crearlo en `proyectos/` (pauta en CONTEXTO.md §9).
 4. Generalizar el panel para varios proyectos (servicios con puerto, vigilante, acciones y respaldo propios).
-5. Que `actualizar` también reinicie el vigilante del **panel** cuando cambie su código.
+5. ~~Que `actualizar` también reinicie el panel~~ ✅ (v0.23: «El panel se reinicia en unos segundos»).

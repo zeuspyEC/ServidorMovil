@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Arquitectura de ServidorMovil</title>
+  <desc id="d">Los celulares del equipo entran por https a la puerta fija de Cloudflare, que reenvía por un túnel de salida al teléfono Android con Termux. La PC administra por Tailscale. El teléfono consulta las fuentes oficiales y se actualiza solo desde GitHub.</desc>
+  <style>
+    .fondo { fill: #f6f7fb; }
+    .caja { fill: #ffffff; stroke: #0c1a57; stroke-width: 2; }
+    .telefono { fill: #0c1a57; }
+    .t { fill: #0c1a57; font-size: 15px; font-weight: 700; }
+    .s { fill: #3b4466; font-size: 12.5px; }
+    .tb { fill: #ffffff; font-size: 15px; font-weight: 700; }
+    .sb { fill: #dfe4f7; font-size: 12.5px; }
+    .chip { fill: #ffe600; }
+    .chipt { fill: #0c1a57; font-size: 12px; font-weight: 700; }
+    .linea { stroke: #0c1a57; stroke-width: 2.2; fill: none; }
+    .ts { stroke: #1f9d55; stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; }
+    .etq { fill: #0c1a57; font-size: 12px; font-weight: 600; }
+    .etqv { fill: #1f7a45; font-size: 12px; font-weight: 600; }
+    .flecha { fill: #0c1a57; }
+    .flechav { fill: #1f9d55; }
+    @media (prefers-color-scheme: dark) {
+      .fondo { fill: #0d1117; }
+      .caja { fill: #161b29; stroke: #8fa3ff; }
+      .telefono { fill: #1b2a78; }
+      .t { fill: #e6eaff; } .s { fill: #aab3d6; }
+      .linea { stroke: #8fa3ff; } .flecha { fill: #8fa3ff; }
+      .etq { fill: #c9d2ff; } .etqv { fill: #57d68d; }
+      .ts { stroke: #57d68d; } .flechav { fill: #57d68d; }
+    }
+  </style>
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="flecha" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="flechav" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="fondo" width="960" height="520" rx="14"/>
+
+  <rect class="caja" x="24" y="40" width="200" height="104" rx="12"/>
+  <text class="t" x="40" y="68">Celulares del equipo</text>
+  <text class="s" x="40" y="90">AutoPublicador, placas</text>
+  <text class="s" x="40" y="108">y catálogo (GitHub Pages)</text>
+  <text class="s" x="40" y="126">funcionan sin señal</text>
+
+  <rect class="caja" x="300" y="40" width="250" height="104" rx="12"/>
+  <text class="t" x="316" y="68">Puerta fija (Cloudflare)</text>
+  <text class="s" x="316" y="90">misma dirección https siempre</text>
+  <text class="s" x="316" y="108">marca derivada (HMAC) al reenviar</text>
+  <text class="s" x="316" y="126">«conectada» solo si responde</text>
+
+  <rect class="telefono" x="620" y="24" width="316" height="300" rx="22"/>
+  <text class="tb" x="640" y="54">Teléfono Android · Termux</text>
+  <text class="sb" x="640" y="74">Galaxy S7 Edge, en casa (Quito)</text>
+  <rect class="chip" x="640" y="88" width="132" height="24" rx="6"/><text class="chipt" x="650" y="105">App :8790</text>
+  <rect class="chip" x="782" y="88" width="134" height="24" rx="6"/><text class="chipt" x="792" y="105">Panel :8799</text>
+  <rect class="chip" x="640" y="120" width="132" height="24" rx="6"/><text class="chipt" x="650" y="137">SSH :8022 (llave)</text>
+  <rect class="chip" x="782" y="120" width="134" height="24" rx="6"/><text class="chipt" x="792" y="137">SQLite + fotos</text>
+  <text class="sb" x="640" y="172">• vigilantes: vuelve solo en ~10 s</text>
+  <text class="sb" x="640" y="192">• resucitador cada 15 min (Android)</text>
+  <text class="sb" x="640" y="212">• respaldo diario + puntos 3, 13, 20 h</text>
+  <text class="sb" x="640" y="232">• copia visible en la memoria</text>
+  <text class="sb" x="640" y="252">• ensayo de restauración semanal</text>
+  <text class="sb" x="640" y="272">• se actualiza solo y revierte si falla</text>
+  <text class="sb" x="640" y="292">• prueba real en Android: 33 + 10</text>
+
+  <rect class="caja" x="24" y="372" width="200" height="104" rx="12"/>
+  <text class="t" x="40" y="400">Tu PC u otro equipo</text>
+  <text class="s" x="40" y="422">panel, ssh, scp, VNC</text>
+  <text class="s" x="40" y="440">conector de un doble clic</text>
+  <text class="s" x="40" y="458">nunca expuesto a internet</text>
+
+  <rect class="caja" x="300" y="372" width="250" height="104" rx="12"/>
+  <text class="t" x="316" y="400">GitHub</text>
+  <text class="s" x="316" y="422">pruebas antes de publicar</text>
+  <text class="s" x="316" y="440">version.txt + app.zip</text>
+  <text class="s" x="316" y="458">contrato único app ↔ servidor</text>
+
+  <rect class="caja" x="620" y="372" width="316" height="104" rx="12"/>
+  <text class="t" x="636" y="400">Fuentes oficiales (Ecuador)</text>
+  <text class="s" x="636" y="422">SRI · ATM Guayaquil · AMT Quito</text>
+  <text class="s" x="636" y="440">la AMT solo atiende IPs de Ecuador:</text>
+  <text class="s" x="636" y="458">por eso el servidor vive aquí</text>
+
+  <path class="linea" d="M224,92 L296,92" marker-end="url(#m)"/>
+  <text class="etq" x="236" y="84">https</text>
+  <path class="linea" d="M550,92 L616,92" marker-end="url(#m)"/>
+  <text class="etq" x="556" y="84">túnel de</text>
+  <text class="etq" x="556" y="118">salida</text>
+  <path class="ts" d="M224,424 C430,330 520,270 616,236" marker-end="url(#mv)"/>
+  <text class="etqv" x="236" y="262">Tailscale (WireGuard): panel y SSH</text>
+  <path class="linea" d="M550,424 C590,410 600,380 640,328" marker-end="url(#m)"/>
+  <text class="etq" x="470" y="356">cada 10 min</text>
+  <path class="linea" d="M778,324 L778,368" marker-end="url(#m)"/>
+</svg>

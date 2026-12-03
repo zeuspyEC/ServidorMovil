@@ -7,7 +7,7 @@
 > `Documentos\AutoPublicador\CONTEXTO.md` (acceso directo en esta carpeta: `Contexto general AutoPublicador.lnk`).
 > Ese archivo se actualiza siempre allá; aquí **no se copia** para que nunca quede desactualizado.
 
-Última actualización: 2026-11-29.
+Última actualización: 2026-12-02 (app 0.24.1 · servidor y panel 1.4.0 · contrato 3).
 
 ---
 
@@ -33,13 +33,16 @@ Archivos de `servidor-local\`:
 | Archivo | Rol |
 |---|---|
 | `servidor.py` | Servidor de AutoPublicador (Python + aiohttp), puerto **8790**: `/consulta`, `/amt`, `/placa`, `/catalogo`, `/fotos`, WebSocket `/ws`, `/salud`; sirve la app compilada en `/AutoPublicador/`. Datos en SQLite + carpeta de fotos + `clave.txt`. |
-| `admin.py` | Panel de administración (servicio aparte), puerto **8799**, `VERSION = "1.1.0"`. API `/api/...` + archivos de `admin_web/`. |
+| `admin.py` | Panel de administración (servicio aparte), puerto **8799**, `VERSION = "1.4.0"`. API `/api/...` + archivos de `admin_web/`. |
+| `respaldos.py` | Puntos de restauración incrementales (SHA-256), restaurar todo o un vehículo, ensayo semanal y copia visible en `/sdcard/AutoPublicador`. |
+| `comun.py` | Lo que comparten servidor, panel y respaldos (redes de Tailscale, revisión de IP, resumen del vehículo, respuesta JSON). Solo biblioteca estándar. |
 | `admin_web/` | Panel web (`panel.html`, `panel.js`, `panel.css`), sin dependencias, CSP estricta (nada en línea). |
 | `android/instalar.sh` | Instalación en una línea en Termux (`curl … | bash`). |
 | `android/autopublicador` | Comando principal en el teléfono (bash, ~550 líneas): iniciar, vigilantes, actualizar con reversión, respaldos, SSH, etc. |
 | `android/arranque.sh` | Script de Termux:Boot (arranque al encender). |
 | `conectar-telefono.ps1` / `.bat` | Script de la PC: conecta todo de una vez (Tailscale → panel → llave SSH → SSH → `ssh autopublicador`). |
-| `pruebas_admin.py` (28) / `pruebas_servidor.py` (12) | Pruebas de Python. |
+| `pruebas_servidor.py` · `pruebas_admin.py` · `pruebas_respaldos.py` · `pruebas_sri.py` (95) | Pruebas de Python (en la PC y en GitHub antes de publicar), con paridad con la app y la puerta (`src/contrato.json` → `paridad`). |
+| `prueba_real.sh` (33) · `pruebas_comando.sh` (10) | Pruebas **en el teléfono** con datos de prueba (HOME temporal, puertos 8890/8899): nada toca producción. |
 | `iniciar.bat` | Servidor en la PC de desarrollo (crea `.venv`). |
 
 ## 3. Equipos y red
@@ -79,12 +82,15 @@ Python puro (`*_NO_EXTENSIONS=1`) porque en Android no hay ruedas precompiladas.
 ## 5. Cómo se trabaja (ciclo de cambio)
 
 1. Editar en la PC, dentro de `AutoPublicador\servidor-local\`.
-2. Probar: `servidor-local\.venv\Scripts\python pruebas_admin.py` y `… pruebas_servidor.py` (el `python` global
-   NO tiene aiohttp; usar el del `.venv`). Para la app: `npx vitest run` en la raíz del repo (424 pruebas).
-3. Simular Termux en Git Bash cuando el cambio toca `android/autopublicador` (HOME temporal, otro puerto).
-4. Commit + push a `main` → GitHub Actions «Probar y desplegar» publica el sitio, `app.zip` y `version.txt`.
-5. En el teléfono: botón **Actualizar** del panel o `autopublicador actualizar` (o `ssh autopublicador "autopublicador actualizar"`):
-   respaldo previo → `git fetch` + `merge --ff-only` → app nueva → reinicio → si no vuelve, **revierte solo**.
+2. Probar: `npm run verificar` en la raíz del repo (app, contrato, servidor; `-- --completa` suma 12 de punta a punta).
+   El `python` global NO tiene aiohttp: el de `servidor-local\.venv`.
+3. `git push` corre la verificación sola (gancho `.githooks/pre-push`) → GitHub Actions corre también las pruebas del
+   servidor y publica el sitio, `app.zip` y `version.txt`.
+4. En el teléfono: **se actualiza solo** en ≤10 min (sigue `version.txt`), o al instante con
+   `ssh autopublicador "autopublicador actualizar"`: respaldo previo → código nuevo → comprueba catálogo y contrato →
+   si algo falla, **revierte solo**.
+5. Prueba real en el teléfono: `ssh autopublicador 'bash -lc "bash ~/autopublicador/codigo/servidor-local/prueba_real.sh"'`
+   (y `pruebas_comando.sh`). Al copiar salidas, tapar la clave.
 6. Registrar el cambio en la bitácora del contexto general (`AutoPublicador\CONTEXTO.md` §11) y aquí (§10).
 
 Comandos del teléfono: `iniciar · detener · reiniciar · apagar-todo · estado · clave · registro [-f] ·
@@ -181,3 +187,8 @@ Antes de agregar algo pesado, recordar los límites del S7: ~3–4 GB de RAM, CP
 | 2026-11-29 | Verificación completa por SSH en el teléfono real: SSH, vigilantes (servidor ~10 s, panel ~6 s, SSH ~45 s), tiempo encendido, carga, procesos, respaldo diario y manual, integridad, actualizar por SSH. Corregidos: carga vacía (`sys.platform == "android"`) y SSH que no volvía solo. Falta: reinicio real del teléfono. |
 | 2026-11-29 | Placas consultadas siempre al historial, enlace del equipo (`#clave=`) que conecta el catálogo al servidor del teléfono, resucitador cada 15 min con JobScheduler (commit `6df7925`). Carpeta publicada como repo público zeuspyEC/ServidorMovil (datos privados en LOCAL.md, fuera del repo) con README y GIF del conector. |
 | 2026-11-29 | v0.20.4 — Endurecimiento tras la revisión de seguridad (agente security-reviewer): app y panel solo por Tailscale, freno a la clave, clave fuera de registros y URLs, respaldos privados (11 movidos desde /sdcard), importar seguro, salud discreta por el túnel, fotos con nosniff, SSH por nombre MagicDNS y `autopublicador-casa` como rescate. Verificado en el teléfono: Wi-Fi → 403, loopback OK, SSH casa OK. Hallazgo: Tailscale del teléfono no volvió tras reiniciar. |
+| 2026-11-29 | v0.21.0 — dirección fija del negocio: Worker de Cloudflare (puerta) + túnel de salida desde el teléfono; migrar = exportar → importar → apagar-todo. |
+| 2026-11-30 | v0.22.0 — pase seguro de los teléfonos al servidor (sin duplicar ni pisar), fotos con SHA-256 y huella visual, revisión de duplicados, puntos de restauración 3/13/20 h y panel «Respaldos y recuperación». |
+| 2026-11-30 | v0.23.0 — auditoría de punta a punta (18 cortes corregidos), cola sin conexión real, papelera 30 días, contrato único app↔servidor↔puerta, **actualización automática** a la versión publicada, copia visible, `prueba_real.sh` (32) y `pruebas_comando.sh` (10) en el teléfono. |
+| 2026-12-02 | v0.24.0 — puerta con marca derivada (HMAC), «conectada» comprobada, freno al registro; fotos por vendedor; **historial de placas del equipo** en el servidor (contrato 3); autocompletado de placas; auditoría de uso (ux-audit). Servidor y panel 1.4.0. |
+| 2026-12-02 | v0.24.1 — revisión de duplicados de todo el código: `comun.py` para lo compartido del servidor Python; paridad TypeScript ↔ Python comprobada en las dos pruebas. Teléfono al día solo; prueba real 33/33 y comando 10/10. |
