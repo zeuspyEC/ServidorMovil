@@ -3,8 +3,8 @@
 > Actualiza este archivo cada vez que se pruebe algo. Regla: **físico** = comprobado en el Galaxy S7 Edge real;
 > **simulación** = comprobado solo en la PC imitando Termux; **pendiente** = nadie lo ha comprobado todavía.
 
-Última verificación: **2026-12-05** (en el teléfono y desde la PC por SSH). Código en el teléfono: `0254108`
-(app 0.30.0 · servidor 1.5.0 · contrato 4), puesto por `actualizar`; `revisar`: «Todo en orden».
+Última verificación: **2026-12-05** (en el teléfono y desde la PC por SSH). Código en el teléfono: `8c793d0`
+(app 0.31.0 · servidor 1.5.0 · contrato 5), puesto por `actualizar`; `revisar`: «Todo en orden».
 
 ## Comprobado en el teléfono físico
 
@@ -15,6 +15,7 @@
 | Actualización sola a la versión publicada | ✅ | 2026-12-05: el registro muestra «Hay una versión publicada nueva (…): se actualiza sola» para la 0.27.0 y la 0.28.0, cada una ~30 min después de publicar, con reinicio y «Actualizado a …» |
 | La actualización sola espera a que nadie use la app (v0.29) | pendiente | Solo sintaxis y pruebas del comando en la PC; falta verlo en el registro del teléfono con alguien conectado («se espera a que nadie esté usando la app») |
 | Pillow del paquete de Termux enlazado al entorno del servidor | ✅ | 2026-12-05: `pkg install python-pillow` (13.0.0) + `.pth` al final de la búsqueda: el servidor importa Pillow y aiohttp sigue saliendo de su propio entorno (misma versión) |
+| Encuadre automático de las fotos (YOLOX-tiny en ONNX Runtime) | ✅ | 2026-12-05, v0.31.0: `python-numpy` y `python-onnxruntime` de Termux + modelo con SHA-256 comprobada; el servidor analizó solo las 302 fotos (248 con vehículo, 54 sin, 0 errores; 0,55 s por foto). Aviso «Unsupported platform (android)» de ONNX Runtime: funciona igual (silenciado) |
 | Fotos reducidas por la puerta pública (`?lado=`) | ✅ | 2026-12-05: una foto real de 533 KB → 252 KB (`lado=840`) y 46 KB (`lado=360`); la segunda vez sale de `fotos-reducidas/` (más rápida); 0,18 s por foto en el S7 |
 | PDF del catálogo real (52 hojas, 287 fotos) por la puerta | ✅ (medido en la PC) | 2026-12-05, v0.30.0 publicada: 52 hojas listas en 18 s, 0 fotos rotas, compartir 0,47 s. Falta medirlo en el celular del dueño |
 | Arranque solo tras un reinicio real | ✅ | 2026-12-03: `autopublicador estado` mostraba todo encendido sin abrir nada; `revisar`: «Termux:Boot arrancó todo en el último encendido» |
