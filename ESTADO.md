@@ -4,7 +4,7 @@
 > **simulación** = comprobado solo en la PC imitando Termux; **pendiente** = nadie lo ha comprobado todavía.
 
 Última verificación: **2026-12-05** (en el teléfono y desde la PC por SSH). Código en el teléfono: `8c793d0`
-(app 0.31.0 · servidor 1.5.0 · contrato 5), puesto por `actualizar`; `revisar`: «Todo en orden».
+(app 0.32.0 · servidor 1.5.1 · contrato 5; actualizado el 2026-12-05 con la auditoría v0.32.0), puesto por `actualizar`; `revisar`: «Todo en orden».
 
 ## Comprobado en el teléfono físico
 
