@@ -3,13 +3,20 @@
 > Actualiza este archivo cada vez que se pruebe algo. Regla: **físico** = comprobado en el Galaxy S7 Edge real;
 > **simulación** = comprobado solo en la PC imitando Termux; **pendiente** = nadie lo ha comprobado todavía.
 
-Última verificación: **2026-12-03** (en el teléfono y desde la PC por SSH). Código en el teléfono: `5556abe`
-(app 0.25.0 · servidor 1.5.0 · contrato 4), puesto por `actualizar`.
+Última verificación: **2026-12-05** (en el teléfono y desde la PC por SSH). Código en el teléfono: `0254108`
+(app 0.30.0 · servidor 1.5.0 · contrato 4), puesto por `actualizar`; `revisar`: «Todo en orden».
 
 ## Comprobado en el teléfono físico
 
 | Comprobación | Resultado | Evidencia |
 |---|---|---|
+| Tailscale del teléfono caído un día entero (04→05-12) y rescate | ✅ | 2026-12-05: `ssh` por Tailscale sin respuesta; `ssh autopublicador-casa` (SSH por la Wi-Fi de casa) entró y `revisar` dijo «Tailscale NO está activo» |
+| Reconectar Tailscale sin tocar el teléfono | ✅ | 2026-12-05: `am broadcast -a com.tailscale.ipn.CONNECT_VPN -n com.tailscale.ipn/.IPNReceiver` desde Termux → en 20 s el teléfono volvió a «en línea» y `ssh` por Tailscale entró. Desde v0.29 el vigilante lo hace solo cada 10 min y `revisar` también |
+| Actualización sola a la versión publicada | ✅ | 2026-12-05: el registro muestra «Hay una versión publicada nueva (…): se actualiza sola» para la 0.27.0 y la 0.28.0, cada una ~30 min después de publicar, con reinicio y «Actualizado a …» |
+| La actualización sola espera a que nadie use la app (v0.29) | pendiente | Solo sintaxis y pruebas del comando en la PC; falta verlo en el registro del teléfono con alguien conectado («se espera a que nadie esté usando la app») |
+| Pillow del paquete de Termux enlazado al entorno del servidor | ✅ | 2026-12-05: `pkg install python-pillow` (13.0.0) + `.pth` al final de la búsqueda: el servidor importa Pillow y aiohttp sigue saliendo de su propio entorno (misma versión) |
+| Fotos reducidas por la puerta pública (`?lado=`) | ✅ | 2026-12-05: una foto real de 533 KB → 252 KB (`lado=840`) y 46 KB (`lado=360`); la segunda vez sale de `fotos-reducidas/` (más rápida); 0,18 s por foto en el S7 |
+| PDF del catálogo real (52 hojas, 287 fotos) por la puerta | ✅ (medido en la PC) | 2026-12-05, v0.30.0 publicada: 52 hojas listas en 18 s, 0 fotos rotas, compartir 0,47 s. Falta medirlo en el celular del dueño |
 | Arranque solo tras un reinicio real | ✅ | 2026-12-03: `autopublicador estado` mostraba todo encendido sin abrir nada; `revisar`: «Termux:Boot arrancó todo en el último encendido» |
 | Bitácora de auditoría e indicadores (v0.25.0) | ✅ | `prueba_real.sh` 35/35: el uso de las apps, los ingresos y las consultas llegan a los indicadores y el libro de Excel sale con sus 10 hojas; en producción la bitácora se reconstruyó con 406 hechos |
 | Teléfono visible en Tailscale | ✅ | `ssh autopublicador` entra por el nombre de Tailscale (MagicDNS) |
